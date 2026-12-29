@@ -60,20 +60,24 @@ func deleteHandler(cmd *cobra.Command, args []string) {
 		os.Exit(1)
 	}
 
-	// Delete thumbnail image and archives from local disk
+	// Delete thumbnail image, archives and ebooks from local disk
 	if len(ids) == 0 {
 		thumbDir := fp.Join(cfg.Storage.DataDir, "thumb")
 		archiveDir := fp.Join(cfg.Storage.DataDir, "archive")
+		ebookDir := fp.Join(cfg.Storage.DataDir, "ebook")
 		os.RemoveAll(thumbDir)
 		os.RemoveAll(archiveDir)
+		os.RemoveAll(ebookDir)
 	} else {
 		for _, id := range ids {
 			strID := strconv.Itoa(id)
 			imgPath := fp.Join(cfg.Storage.DataDir, "thumb", strID)
 			archivePath := fp.Join(cfg.Storage.DataDir, "archive", strID)
+			ebookPath := fp.Join(cfg.Storage.DataDir, "ebook", strID+".epub")
 
 			os.Remove(imgPath)
 			os.Remove(archivePath)
+			os.Remove(ebookPath)
 		}
 	}
 
